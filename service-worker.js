@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'monev-eucalyptus-pwa-v10';
+const CACHE_NAME = 'monev-eucalyptus-pwa-v11';
 const APP_FILES = [
   './', './index.html', './manifest.webmanifest', './icons/logo-tree.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png',
