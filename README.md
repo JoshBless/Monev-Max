@@ -20,3 +20,4 @@ Setelah aplikasi dibuka sekali dengan internet, shell aplikasi dapat dibuka offl
 ## Aset
 
 Ikon aplikasi disediakan sebagai SVG dan PNG untuk PWA, Android maskable icon, dan Apple touch icon. Tidak ada foto JPG yang diperlukan oleh antarmuka saat ini; gambar UI menggunakan logo vektor sehingga tetap tajam dan ukuran unduhan tetap kecil.
+

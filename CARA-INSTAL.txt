@@ -1,0 +1,17 @@
+MONEV EUCALYPTUS — PAKET APLIKASI PWA
+
+Paket ini membuat Monev dapat dipasang dari browser ponsel, digunakan dalam posisi tegak maupun mendatar, dan tetap dibuka tanpa internet setelah situs berhasil dibuka sekali.
+
+PENTING: Service worker dan pemasangan PWA membutuhkan alamat HTTPS (atau localhost). File index.html yang dibuka sebagai file:// tidak dapat menjadi aplikasi PWA. Project ini menyertakan workflow GitHub Pages untuk membuat alamat HTTPS.
+
+CARA MENYIAPKAN
+1. Unggah seluruh isi project ke repository GitHub pada branch main.
+2. Di GitHub buka Settings > Pages, lalu pilih GitHub Actions sebagai sumber build.
+3. Tunggu workflow Deploy Monev Eucalyptus PWA selesai dan buka tautan yang tertera pada Settings > Pages.
+4. Buka alamat HTTPS tersebut pada ponsel. Tunggu sampai halaman terbuka dan cache aplikasi terbentuk.
+5. Android (Chrome): menu ⋮ > Pasang aplikasi / Tambahkan ke layar utama.
+6. iPhone: buka alamat HTTPS di Safari > Bagikan > Tambahkan ke Layar Utama.
+7. Setelah dipasang dan dibuka setidaknya sekali, aplikasi dapat berjalan offline. Data tally tersimpan di penyimpanan browser pada perangkat itu; ekspor CSV secara berkala sebagai cadangan.
+
+Untuk memperbarui aplikasi setelah file diubah, push perubahan ke branch main. GitHub Actions akan menerbitkan versi baru secara otomatis.
+
