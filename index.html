@@ -1428,6 +1428,24 @@ table.sum { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
     draftSettings = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
+  function applyDraftSettings() {
+    if (!draftSettings) return false;
+    var oldTotal = state.total, total = Math.max(1, Math.min(1000, Math.floor(Number(draftSettings.total) || state.total)));
+    var plot = draftSettings.plot.slice(0, 40), petak = draftSettings.petak.slice(0, 60);
+    clearTimeout(advTimer);
+    store.petak = petak;
+    if (store.mode === 'coppice' && state.batch === 4 && draftSettings.rows !== 4) { state.batch = 1; state.returnRows = null; }
+    state.plot = plot; state.rows = draftSettings.rows === 2 ? 2 : 4; state.fourMode = draftSettings.fourMode === 'all' ? 'all' : 'pairs'; state.total = total;
+    MODE_KEYS.forEach(function (k) { store.modes[k].plot = plot; });
+    currentSheet().name = plot || ('Plot ' + (store.activeSheet + 1));
+    if (total !== oldTotal) for (var r = 0; r < MAXR; r++) {
+      var a = state.data[r];
+      if (total < a.length) a.length = total; else while (a.length < total) a.push(null);
+    }
+    state.phase = 0; state.pos = Math.min(state.pos, total - 1); hist = [];
+    save(); buildMap(); buildPad(); render(); renderTabs(); renderPetakSummary(); renderSummary();
+    return true;
+  }
   function setRows(n) {
     if (!$('sheet').hidden && draftSettings) { draftSettings.rows = n; syncRowsSeg(); return; }
     if (state.rows === n) return;
@@ -1516,26 +1534,11 @@ table.sum { width: 100%; border-collapse: collapse; font-size: 13px; font-varian
   $('btnHistory').addEventListener('click', openHistory);
   $('btnCloseHistory').addEventListener('click', function () { $('historySheet').hidden = true; });
   $('historySheet').addEventListener('click', function (e) { if (e.target === $('historySheet')) $('historySheet').hidden = true; });
-  $('btnSaveMonev').addEventListener('click', saveMonevRecord);
+  $('btnSaveMonev').addEventListener('click', function () { applyDraftSettings(); saveMonevRecord(); });
   $('btnPdfMonev').addEventListener('click', function () { openReport(captureMonevRecord()); });
   $('btnClose').addEventListener('click', closeSheet);
   $('btnApplySettings').addEventListener('click', function () {
-    if (!draftSettings) return;
-    var oldTotal = state.total, total = Math.max(1, Math.min(1000, Math.floor(Number(draftSettings.total) || state.total)));
-    var plot = draftSettings.plot.slice(0, 40), petak = draftSettings.petak.slice(0, 60);
-    clearTimeout(advTimer);
-    store.petak = petak;
-    if (store.mode === 'coppice' && state.batch === 4 && draftSettings.rows !== 4) { state.batch = 1; state.returnRows = null; }
-    state.plot = plot; state.rows = draftSettings.rows === 2 ? 2 : 4; state.fourMode = draftSettings.fourMode === 'all' ? 'all' : 'pairs'; state.total = total;
-    MODE_KEYS.forEach(function (k) { store.modes[k].plot = plot; });
-    currentSheet().name = plot || ('Plot ' + (store.activeSheet + 1));
-    if (total !== oldTotal) for (var r = 0; r < MAXR; r++) {
-      var a = state.data[r];
-      if (total < a.length) a.length = total; else while (a.length < total) a.push(null);
-    }
-    state.phase = 0; state.pos = Math.min(state.pos, total - 1); hist = [];
-    save(); buildMap(); buildPad(); render(); renderTabs(); renderPetakSummary(); renderSummary();
-    closeSheet(); toast('Pengaturan diterapkan.');
+    if (applyDraftSettings()) { closeSheet(); toast('Pengaturan diterapkan.'); }
   });
   $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
   $('rows2').addEventListener('click', function () { setRows(2); });
